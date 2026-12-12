@@ -1,0 +1,283 @@
+﻿<!-- a creation by @aerisww. https://github.com/aerisww -->
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="theme-color" content="#101014">
+        <meta name="description" content="A private, local-first personal finance dashboard.">
+        <title>Moneta</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+        <link rel="manifest" href="/assets/favicon/site.webmanifest">
+    </head>
+    <body>
+        <div class="shell">
+            <aside class="sidebar" id="sidebar">
+                <a class="brand" href="#dashboard">
+                    <span class="brandmark">⬡</span> moneta<span class="purple">.</span>
+                </a>
+                <small class="navlabel">WORKSPACE</small>
+                <nav>
+                    <a class="nav active" data-route="dashboard" href="#dashboard"><span>▦</span> Overview</a>
+                    <a class="nav" data-route="transactions" href="#transactions"><span>⇄</span> Transactions</a>
+                    <a class="nav" data-route="settings" href="#settings"><span>⚙</span> Settings</a>
+                </nav>
+                <div class="bottom">
+                    <div class="privacy">
+                        <span class="green">◉</span><div><b>Moneta is running locally.</b><small>Everything stays in your browser.</small></div>
+                    </div>
+                    <div class="profile">
+                        <span class="avatar" id="profile-avatar">Y</span><div><b id="profile-name">Your finances</b><small>Local profile</small></div>
+                    </div>
+                </div>
+            </aside>
+            <main>
+                <header class="topbar">
+                    <div class="crumb">Workspace <span>/</span> <b id="page-name">Overview</b></div>
+                    <div class="topright">
+                        <span id="today"></span>
+                        <button id="privacy-info" title="Your data is saved on this device">◉</button>
+                        <button id="menu" class="menu" aria-label="Open navigation">☰</button>
+                    </div>
+                </header>
+                <div class="wrap">
+                    <section id="dashboard" class="view">
+                        <div class="heading">
+                            <div>
+                                <div class="eyebrow">● &nbsp;YOUR FINANCIAL SNAPSHOT</div>
+                                <h1>Your money, in <em>perspective.</em></h1>
+                                <p id="welcome-message">A little more clarity, every day.</p>
+                            </div>
+                            <a class="button primary" href="#transactions">＋ &nbsp;Add a transaction</a>
+                        </div>
+                        <section class="balance">
+                            <div class="balance-top">
+                                <span>● &nbsp;CURRENT BALANCE</span>
+                                <span class="chip">↑ &nbsp;Your overall balance</span>
+                            </div>
+                            <div class="big-money" id="balance">₹0</div>
+                            <div class="balance-foot">
+                                <span>Across your logged deposits &amp; spending</span>
+                                <span>♙ &nbsp;On this device</span>
+                            </div>
+                            <i class="orbit"></i>
+                        </section>
+                        <div class="stats">
+                            <article class="stat">
+                                <div class="stat-top">
+                                    <span class="stat-icon red">↓</span>
+                                    <span>TOTAL SPENT</span>
+                                    <small>ALL TIME</small>
+                                </div>
+                                <strong id="spent">₹0</strong>
+                                <div class="footline" id="spent-note">● &nbsp;No spending logged yet</div>
+                            </article>
+                            <article class="stat">
+                                <div class="stat-top">
+                                    <span class="stat-icon green">↑</span>
+                                    <span>TOTAL DEPOSITED</span>
+                                    <small>ALL TIME</small>
+                                </div>
+                                <strong id="deposited">₹0</strong>
+                                <div class="footline" id="deposit-note">● &nbsp;Your savings at a glance</div>
+                            </article>
+                        </div>
+                        <section class="panel chart-panel">
+                            <div class="panel-head">
+                                <div>
+                                    <small>THE BIGGER PICTURE</small>
+                                    <h2>Net worth <span>over time</span></h2>
+                                </div>
+                                <div class="ranges">
+                                    <button class="range active" data-range="all">All time</button>
+                                    <button class="range" data-range="month">30 days</button>
+                                    <button class="range" data-range="week">7 days</button>
+                                </div>
+                            </div>
+                            <div class="legend">
+                                <i></i> Net worth <span id="chart-label">Balance history</span>
+                            </div>
+                            <div class="chartbox">
+                                <svg id="chart" viewBox="0 0 800 250" preserveAspectRatio="none" aria-label="Net worth over time"></svg>
+                                <div id="tooltip" class="tooltip"></div>
+                            </div>
+                            <div class="axis" id="axis">
+                                <span>FIRST ENTRY</span><span>NOW</span>
+                            </div>
+                            <div id="chart-empty" class="empty">
+                                <span class="emptyicon">⌁</span>
+                                <b>Your story starts here</b>
+                                <p>Add your first deposit or expense to see how your net worth changes over time.</p>
+                                <a href="#transactions">Log your first transaction ↗</a>
+                            </div>
+                        </section>
+                        <section class="panel activity">
+                            <div class="panel-head">
+                                <div>
+                                    <small>JUST THE LATEST</small>
+                                    <h2>Recent activity</h2>
+                                </div>
+                                <a href="#transactions">See all ↗</a>
+                            </div>
+                            <div id="recent"></div>
+                            <div id="recent-empty" class="emptyline">Nothing here yet. Your transactions will show up here.</div>
+                        </section>
+                        <footer><span>PRIVATE BY DESIGN · STORED LOCALLY</span></footer>
+                    </section>
+                    <section id="transactions" class="view hidden">
+                        <div class="heading">
+                            <div>
+                                <div class="eyebrow">● &nbsp;YOUR MONEY, YOUR RECORD</div>
+                                <h1>Every little <em>detail.</em>
+                                </h1>
+                                <p>Log spending or add money to your balance. It all stays right here.</p>
+                            </div>
+                        </div>
+                        <div class="transaction-layout">
+                            <section class="panel form-panel">
+                                <div class="tabs">
+                                    <button class="form-tab active" data-type="expense">↓ &nbsp;I spent</button>
+                                    <button class="form-tab" data-type="deposit">↑ &nbsp;I deposited</button>
+                                </div>
+                                <form id="form">
+                                    <input type="hidden" id="type" value="expense">
+                                    <label for="amount">AMOUNT</label>
+                                    <div class="amount-input">
+                                        <span>₹</span><input id="amount" type="number" min="1" max="1000000000" step="1" inputmode="numeric" placeholder="0" required><small>INR</small>
+                                    </div>
+                                    <div class="hint">Enter the full amount in rupees.</div>
+                                    <div id="category-field">
+                                        <label for="category">CATEGORY</label>
+                                        <select id="category">
+                                            <option>Food &amp; dining</option>
+                                            <option>Transport</option>
+                                            <option>Shopping</option>
+                                            <option>Bills &amp; utilities</option>
+                                            <option>Health</option>
+                                            <option>Entertainment</option>
+                                            <option>Education</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </div>
+                                    <label for="note">NOTE <span>OPTIONAL</span></label>
+                                    <input class="text-input" id="note" maxlength="80" placeholder="What was this for?">
+                                    <label for="date">DATE</label>
+                                    <input class="text-input" id="date" type="date" required>
+                                    <button class="button primary submit" id="submit" type="submit">＋ &nbsp;Add expense</button>
+                                    <div class="form-foot">♙ &nbsp;Saved privately on this device.</div>
+                                </form>
+                            </section>
+                            <aside class="panel preview">
+                                <small>RIGHT NOW</small>
+                                <div class="preview-label">YOUR CURRENT BALANCE</div>
+                                <strong id="preview">₹0</strong>
+                                <hr>
+                                <p id="preview-message">A new expense will be deducted from your balance.</p>
+                                <a href="#dashboard">Back to overview ↗</a>
+                                <i class="orbit"></i>
+                            </aside>
+                        </div>
+                        <section class="panel ledger">
+                            <div class="ledger-head">
+                                <div>
+                                    <small>YOUR PERSONAL LEDGER</small>
+                                    <h2>All transactions <span class="count" id="count">0</span></h2>
+                                </div>
+                                <div class="filters">
+                                    <input id="search" type="search" placeholder="⌕ &nbsp;Search transactions" aria-label="Search transactions">
+                                    <select id="filter">
+                                        <option value="all">All types</option>
+                                        <option value="expense">Expenses</option>
+                                        <option value="deposit">Deposits</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>TRANSACTION</th>
+                                            <th>CATEGORY</th>
+                                            <th>DATE</th>
+                                            <th>TYPE</th>
+                                            <th class="right">AMOUNT</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ledger-body"></tbody>
+                                </table>
+                                <div id="ledger-empty" class="empty">
+                                    <b>Your ledger is a blank slate.</b>
+                                    <p>Start by logging your first expense or deposit.</p>
+                                </div>
+                            </div>
+                        </section>
+                        <footer><span>PRIVATE BY DESIGN · STORED LOCALLY</span></footer>
+                    </section>
+                    <section id="settings" class="view hidden">
+                        <div class="heading">
+                            <div>
+                                <div class="eyebrow">● &nbsp;MAKE MONETA YOURS</div>
+                                <h1>Your settings, <em>your way.</em></h1>
+                                <p>Choose how the app looks and manage your saved data.</p>
+                            </div>
+                        </div>
+                        <section class="panel settings-panel">
+                            <div class="settings-row">
+                                <div>
+                                    <b>Appearance</b><p>Choose a theme for your workspace.</p>
+                                </div>
+                                <label class="theme-control">
+                                    <span id="theme-label">Dark mode</span>
+                                    <input id="theme-toggle" type="checkbox" role="switch" aria-label="Toggle light mode"><i></i>
+                                </label>
+                            </div>
+                            <div class="settings-row">
+                                <div>
+                                    <b>Export your data</b>
+                                    <p>Save your balance and transaction history as a JSON file.</p>
+                                </div>
+                                <button class="button secondary" id="export-data">↓ &nbsp;Export JSON</button>
+                            </div>
+                            <div class="settings-row">
+                                <div>
+                                    <b>Import your data</b>
+                                    <p>Restore Moneta data from a previously exported JSON file.</p>
+                                </div>
+                                <button class="button secondary" id="import-data">↑ &nbsp;Choose file</button>
+                                <input id="import-file" type="file" accept="application/json,.json" hidden>
+                            </div>
+                            <div class="settings-row danger-row">
+                                <div>
+                                    <b>Reset the app</b>
+                                    <p>Remove the saved balance, transactions, and theme from this browser.</p>
+                                </div>
+                                <button class="button danger-button" id="reset-data">Reset all data</button>
+                            </div>
+                        </section>
+                        <footer><span>PRIVATE BY DESIGN · STORED LOCALLY</span></footer>
+                    </section>
+                </div>
+            </main>
+        </div>
+        <div class="setup-backdrop" id="setup-backdrop">
+            <section class="setup-card" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+                <div class="setup-logo">⬡</div><div class="eyebrow">A LITTLE SETUP</div>
+                <h2 id="setup-title">First, what should we call you?</h2>
+                <p>Your name helps make this space feel like yours. It stays on this device.</p>
+                <form id="setup-form">
+                    <label for="setup-name">YOUR NAME</label>
+                    <input id="setup-name" maxlength="60" autocomplete="given-name" placeholder="e.g. Asha" required>
+                    <button class="button primary" type="submit">Get started&nbsp; →</button>
+                </form>
+                <small class="setup-private">Stored privately in your browser.</small>
+            </section>
+        </div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <div id="backdrop" class="backdrop"></div>
+        <script src="app.js"></script>
+    </body>
+</html>
